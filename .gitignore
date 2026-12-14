@@ -1,0 +1,6 @@
+build/
+__pycache__/
+*.py[cod]
+*.so
+*.o
+csrc/kino_gfx1100_hip.hip
