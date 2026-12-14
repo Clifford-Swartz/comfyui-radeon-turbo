@@ -1,4 +1,4 @@
-# `comfyui-gfx1100-turbo` — Bare-Metal RDNA3 (`gfx1100`) Diffusion Superoptimizer
+# `comfyui-radeon-turbo` — 3.5× `Wan 2.2` & 11.7× `Qwen-Image-Edit` on Radeon RX 7900 XTX
 
 Native **ROCm 7.14 (`LLVM 23`) HIP C++** custom node and HBM-resident session engine for **ComfyUI** on **AMD Radeon RX 7900 XTX (`24 GB`, `gfx1100`)**.
 
@@ -8,7 +8,7 @@ Delivers **`3.46×` faster `Wan 2.2 I2V A14B`** 2-stage video generation (`265.9
 
 ## Verified Benchmarks (`RX 7900 XTX 24 GB` @ `400 W COMPUTE`, ROCm 7.14)
 
-| Workload | Windows Stock | Linux Stock (`GGUF` + `Sage`) | **`comfyui-gfx1100-turbo` (Warm)** | **`comfyui-gfx1100-turbo` (Cold)** | **Speedup** |
+| Workload | Windows Stock | Linux Stock (`GGUF` + `Sage`) | **`comfyui-radeon-turbo` (Warm)** | **`comfyui-radeon-turbo` (Cold)** | **Speedup** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **`Wan 2.2 I2V A14B` 2-Stage Action Video** (`2 × 14B Q5_K_M` + Act-LoRA + 4-Step Lightning, `832×480×65`, `S = 26,520`) | `~295 s` | `265.86 s` | **`76.56 s`** (`76.89 s` w/ MP4) | **`94.86 s`** (`98.79 s` w/ init) | **`3.46×`** vs. Linux / **`~3.85×`** vs. Win |
 | **`Qwen-Image-Edit-2511` 3D Camera Orbit** (`20B Q6_K 17.9 GB` + 4-Step Lightning + `ReferenceLatent`, `896×512`) | `~75 s` | `61.29 s` (`49.46 s` sample) | **`5.24 s`** (`4.95 s` sample, `1.05 it/s` DiT) | `14.1 s` | **`11.70×`** e2e (`10.0×` sample) |
@@ -39,7 +39,7 @@ Clone directly into your ComfyUI `custom_nodes/` directory ( requires `ComfyUI-G
 
 ```bash
 cd ComfyUI/custom_nodes
-git clone https://github.com/Clifford-Swartz/comfyui-gfx1100-turbo.git kino_gfx1100_turbo
+git clone https://github.com/Clifford-Swartz/comfyui-radeon-turbo.git kino_gfx1100_turbo
 ```
 
 On first import (or workflow execution using the **`Kino gfx1100 Turbo Patcher`** node), `turbo_engine.py` automatically JIT-compiles `csrc/kino_gfx1100.hip` into `build/kino_gfx1100_ext.so` with `-O3 --offload-arch=gfx1100`.
